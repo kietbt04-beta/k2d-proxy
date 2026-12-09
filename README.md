@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/k2d-proxy.png" alt="K2D Proxy" width="160">
+  <img src="docs/k2d-logo.png" alt="K2D Proxy" width="160">
 </p>
 
 <h1 align="center">K2D Proxy</h1>
@@ -28,7 +28,7 @@ ExpressVPN: tự tải file `.ovpn` (UDP) từ tài khoản và chép vào `expr
 ## Giao diện
 
 <p align="center">
-  <img src="docs/app-ui.png" alt="K2D Proxy UI" width="900">
+  <img src="docs/k2d-giao-dien.png" alt="K2D Proxy UI" width="900">
 </p>
 
 <p align="center"><em>App đang chạy — góc dưới phải có <strong>Docker: OK</strong></em></p>
