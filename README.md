@@ -148,7 +148,7 @@ Proxy chạy trong container image `vpn-proxy-pool:v3`.
 **Build thủ công:**
 
 ```bat
-docker build -t vpn-proxy-pool:v3 .dockerpn-proxy
+docker build -t vpn-proxy-pool:v3 .\docker\vpn-proxy
 ```
 
 Dockerfile: `docker/vpn-proxy/` (OpenVPN + 3proxy).
