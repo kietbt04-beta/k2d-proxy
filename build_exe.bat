@@ -6,7 +6,7 @@ cd /d "%~dp0"
   --collect-submodules app --collect-submodules desktop ^
   --collect-submodules uvicorn --collect-submodules apscheduler ^
   --add-data "%~dp0desktop\assets;desktop\assets" ^
-  --workpath build --specpath build --distpath dist C2V_Proxy.py
+  --workpath build --specpath build --distpath dist K2D_Proxy.py
 if errorlevel 1 exit /b 1
 rem Chep de len ban cu, giu nguyen data, .env va cac thu muc .ovpn
 robocopy dist\K2DProxy ..\K2DProxy /E >nul

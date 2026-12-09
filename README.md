@@ -1,24 +1,11 @@
-# K2D Proxy (bản tùy chỉnh)
-
-> Dựa trên mã nguồn của dự án [c2vtool/c2v-proxy](https://github.com/c2vtool/c2v-proxy). Dự án gốc không kèm giấy phép; chỉ dùng cá nhân, xin phép tác giả trước khi phân phối.
-
-**Cài trên máy mới (Windows):**
-1. Cài **Python 3.10+**, **Git** và **Docker Desktop** (mở Docker, đợi "Engine running").
-2. Chạy `setup.bat`: tự cài thư viện, tải danh sách server công khai (NordVPN, Surfshark, PIA) và build ra `..\K2DProxy\K2DProxy.exe`.
-3. Mở `K2DProxy.exe`, bấm hãng VPN, dán **key của chính bạn**, chọn quốc gia, Tạo proxy.
-
-ExpressVPN: tự tải file `.ovpn` (UDP) từ tài khoản và chép vào `expressvpn_ovpn`. File `.env` và thư mục `data` chứa mật khẩu, không đưa lên GitHub.
-
----
-
 <p align="center">
-  <img src="docs/c2v-proxy.png" alt="C2V Proxy" width="160">
+  <img src="docs/k2d-proxy.png" alt="K2D Proxy" width="160">
 </p>
 
-<h1 align="center">C2V Proxy</h1>
+<h1 align="center">K2D Proxy</h1>
 
 <p align="center">
-  VPN → Local SOCKS5 Proxy Pool
+  VPN → Local SOCKS5 / HTTP Proxy Pool
 </p>
 
 <p align="center">
@@ -28,12 +15,20 @@ ExpressVPN: tự tải file `.ovpn` (UDP) từ tài khoản và chép vào `expr
   <img alt="Docker" src="https://img.shields.io/badge/Docker-required-2496ED">
 </p>
 
-Ứng dụng desktop (PyQt5): biến kết nối **OpenVPN** (NordVPN / Surfshark / PIA / ExpressVPN) thành nhiều **SOCKS5 proxy local**, mỗi proxy một IP riêng qua Docker.
+**K2D Proxy** là ứng dụng desktop (PyQt5): biến kết nối **OpenVPN** (NordVPN / Surfshark / PIA / ExpressVPN) thành nhiều **SOCKS5 proxy local**, mỗi proxy một IP riêng qua Docker.
+
+## Cài trên máy mới (Windows)
+
+1. Cài **Python 3.10+**, **Git** và **Docker Desktop** (mở Docker, đợi "Engine running").
+2. Chạy `setup.bat`: tự cài thư viện, tải danh sách server công khai (NordVPN, Surfshark, PIA) và build ra `..\K2DProxy\K2DProxy.exe`.
+3. Mở `K2DProxy.exe`, bấm hãng VPN, dán **key của chính bạn**, chọn quốc gia, Tạo proxy.
+
+ExpressVPN: tự tải file `.ovpn` (UDP) từ tài khoản và chép vào `expressvpn_ovpn`. File `.env` và thư mục `data` chứa mật khẩu, không đưa lên GitHub.
 
 ## Giao diện
 
 <p align="center">
-  <img src="docs/app-ui.png" alt="C2V Proxy UI" width="900">
+  <img src="docs/app-ui.png" alt="K2D Proxy UI" width="900">
 </p>
 
 <p align="center"><em>App đang chạy — góc dưới phải có <strong>Docker: OK</strong></em></p>
@@ -146,17 +141,14 @@ Sau khi có file trong đúng folder → mở app → chọn nhà cung cấp →
 
 ## Docker image
 
-Proxy chạy trong container image `vpn-proxy-pool:latest`.
+Proxy chạy trong container image `vpn-proxy-pool:v3`.
 
-**Cách nhanh (có sẵn trong `bundle/`):**
+**App tự build image** từ thư mục `docker/vpn-proxy` ở lần đầu (cửa sổ thiết lập, nút **Nạp image**). Cần mở Docker Desktop trước; nếu chưa có Docker, bấm **Cài Docker** hoặc cài từ [docker.com](https://www.docker.com/products/docker-desktop/).
 
-- `bundle/vpn-proxy-pool-v3.tar` — trong app bấm **Nạp image**
-- Docker Desktop: trong app bấm **Cài Docker** (app tự tải) hoặc cài từ [docker.com](https://www.docker.com/products/docker-desktop/)
-
-**Cách build từ source** (nếu không dùng file `.tar`):
+**Build thủ công:**
 
 ```bat
-docker build -t vpn-proxy-pool:latest .\docker\vpn-proxy
+docker build -t vpn-proxy-pool:v3 .\dockerpn-proxy
 ```
 
 Dockerfile: `docker/vpn-proxy/` (OpenVPN + 3proxy).
@@ -196,12 +188,11 @@ curl --proxy socks5://proxyuser:proxypass@127.0.0.1:30001 https://api.ipify.org
 ├── desktop/           # Giao diện PyQt5
 ├── backend/           # Logic + Docker manager + API local
 ├── docker/vpn-proxy/  # Image OpenVPN + SOCKS5
-├── bundle/            # Image .tar nạp nhanh (tùy chọn)
 ├── nordvpn_ovpn/      # (tự tạo) file .ovpn Nord — tải từ dashboard
 ├── surfshark_ovpn/    # (tự tạo) file .ovpn Surfshark
 ├── pia_ovpn/          # (tự tạo) file .ovpn PIA
 ├── expressvpn_ovpn/   # (tự tạo) file .ovpn ExpressVPN
-├── C2V_Proxy.py       # Entry chạy từ thư mục gốc
+├── K2D_Proxy.py       # Entry chạy từ thư mục gốc
 ├── run_desktop.bat
 └── .env.example
 ```
@@ -221,3 +212,6 @@ Docs nhanh: nút **Tài liệu API** trong app, hoặc `http://127.0.0.1:<port>/
 - Đổi `DEFAULT_PROXY_USER` / `DEFAULT_PROXY_PASS` trước khi mở LAN.
 - Không commit file `.env` (đã có trong `.gitignore`).
 
+## Nguồn gốc
+
+K2D Proxy phát triển từ dự án [c2vtool/c2v-proxy](https://github.com/c2vtool/c2v-proxy) (không kèm giấy phép). Bản này đã đổi tên, thiết kế logo và giao diện mới, sửa nhiều lỗi và bổ sung công cụ cài đặt.
